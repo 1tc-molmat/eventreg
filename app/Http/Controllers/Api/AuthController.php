@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Hash;
@@ -31,6 +32,7 @@ class AuthController extends Controller
 
         $user = User::create($validated);
 
+        event(new Registered($user));
         return response()->json([
             'message' => 'User created successfully',
             'user'=> [
@@ -54,6 +56,13 @@ class AuthController extends Controller
         if(!$user || !Hash::check($request->password, $user->password)){
             return response()->json(['message' =>'Invalid email or password'], 401);
         }
+
+        //Email nincs megerositve
+        if (!$user->hasVerifiedEmail()) {
+            return response()->json(['message' => 'Email not verified'], 403);
+        }
+
+        //
 
         $token=$user->createToken('api-token')->plainTextToken;
 

@@ -46,7 +46,16 @@ class RegistrationSeeder extends Seeder
         ];
 
         foreach ($sampleRegistrations as $registration){
-            Registration::create($registration);
+            Registration::updateOrCreate(
+                [
+                    'user_id' => $registration['user_id'],
+                    'event_id' => $registration['event_id'],
+                ],
+                [
+                    'status' => $registration['status'],
+                    'registered_at' => $registration['registered_at'],
+                ]
+            );
         }
 
         //random

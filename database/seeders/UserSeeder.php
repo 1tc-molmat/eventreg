@@ -15,19 +15,23 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         //Admin
-        User::factory()->create([
-            'name'=>'admin',
-            'email'=>'admin@events.hu',
-            'password'=>Hash::make('admin123'),
-            'is_admin' => true,
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@events.hu'],
+            [
+                'name' => 'admin',
+                'password' => Hash::make('admin123'),
+                'is_admin' => true,
+            ]
+        );
 
         //Teszt
-        User::factory()->create([
-            'name'=>'test',
-            'email'=>'test@events.hu',
-            'password'=>Hash::make('test123'),
-        ]);  
+        User::updateOrCreate(
+            ['email' => 'test@events.hu'],
+            [
+                'name' => 'test',
+                'password' => Hash::make('test123'),
+            ]
+        );  
         
         User::factory()->count(10)->create();
 
